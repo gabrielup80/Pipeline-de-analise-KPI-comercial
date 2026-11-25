@@ -1,0 +1,51 @@
+auth:
+  json_path: 
+
+planilha:
+  id:
+
+abas:
+  vendas: ""
+  produtos: ""
+  itens: ""            # opcional: uma linha por item vendido (receita real por produto e canal)
+  produtos_feira: " "# opcional
+  concorrentes: ""  # opcional
+
+# "" = detecção automática pelo nome da coluna
+colunas:
+  vendas:   { data: "", total: "", quantidade: "", produto: "", canal: "" }
+  produtos: { produto: "", custo: "", venda: "", estoque_inicial: "", entradas: "", saidas: "", estoque_atual: "" }
+  itens:    { data: "", produto: "", quantidade: "", preco_unitario: "", total: "", canal: "" }
+  feira:    { produto: "", preco: "", Venda: "", custo: "" }
+
+analise:
+  excluir_mes_corrente: false
+  janela_media_meses: 3
+  horizonte_meses: 3
+  min_meses_sazonalidade: 12
+  hhi_alerta: 2500
+
+estoque:
+  lead_time_dias: 15
+  seguranca_dias: 7
+  cobertura_alvo_dias: 60
+
+financeiro:
+  custos_fixos_mensais: ~        # obrigatório para ponto de equilíbrio e fluxo de caixa
+  caixa_inicial: 0               # saldo de caixa no início do primeiro mês da base
+  prazo_recebimento_dias: 0
+  prazo_pagamento_dias: 0
+  imposto_sobre_receita_pct: 0
+  taxa_meios_pagamento_pct: 0
+
+validacao:
+  parar_em_erro: false
+
+saida:
+  pasta: "output"
+  dpi: 200
+  gravar_na_planilha: false
+  aba_kpis: "Resultados_KPIs"
+  aba_mensal: "Resultados_Mensal"
+  aba_estoque: "Resultados_Estoque"
+  aba_historico: "Historico_KPIs"

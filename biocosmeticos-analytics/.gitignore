@@ -1,0 +1,11 @@
+config/config.yml
+credentials/*
+!credentials/.gitkeep
+*.json
+output/*
+!output/.gitkeep
+.Renviron
+.Rhistory
+.RData
+.httr-oauth
+.secrets
