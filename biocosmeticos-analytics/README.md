@@ -30,19 +30,6 @@ api/               API para o site enviar vendas
 
 Se um módulo falhar, `output/erro.log` registra qual e por quê, e a execução para com status de erro (o GitHub Actions marca a execução como falha e avisa por e-mail).
 
-## Subir no GitHub
-
-```
-git init
-git add .
-git status
-git commit -m "versão 2"
-git branch -M main
-git remote add origin https://github.com/USUARIO/REPOSITORIO.git
-git push -u origin main
-```
-
-Antes do commit, confira no `git status` que `config/config.yml` e qualquer `.json` NÃO aparecem. Se algum segredo já foi commitado, gere uma chave nova no Google Cloud e apague a antiga.
 
 ## Como obter o .json
 
@@ -53,19 +40,6 @@ Antes do commit, confira no `git status` que `config/config.yml` e qualquer `.js
 5. Abrir o `.json` e copiar o valor de `client_email`.
 6. Em cada planilha: Compartilhar → colar esse e-mail → **Editor** (necessário para gravar resultados e receber vendas).
 
-## Agendamento (GitHub Actions)
-
-1. Repositório → Settings → Secrets and variables → Actions → New repository secret:
-   - `GSHEETS_JSON`: conteúdo completo do `.json`
-   - `CONFIG_YML`: conteúdo completo do `config.yml`
-2. Edite o `cron` em `.github/workflows/analise.yml`:
-   - mensal: `0 11 1 * *`
-   - trimestral: `0 11 1 1,4,7,10 *`
-   - semestral: `0 11 1 1,7 *`
-3. O horário é UTC (11h UTC = 8h em Brasília). Para testar na hora: aba Actions → analise-periodica → Run workflow.
-4. Resultados ficam em Artifacts da execução. Para gravar KPIs e o histórico na planilha, use `saida.gravar_na_planilha: true` (as abas de resultados devem ter nomes diferentes das abas de dados).
-5. O GitHub pausa agendamentos de repositórios sem atividade por 60 dias; um commit ou execução manual reativa.
-6. Para travar versões de pacotes: `renv::init()` localmente, commite o `renv.lock` e troque `setup-r-dependencies` por `r-lib/actions/setup-renv@v2` no workflow.
 
 Alternativa local: Linux/Mac com `crontab -e` (`0 8 1 */3 * cd /caminho && Rscript run_all.R`); Windows com Agendador de Tarefas.
 
