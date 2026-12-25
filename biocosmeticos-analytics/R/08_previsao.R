@@ -1,7 +1,6 @@
-# ============================================================================
 # 08_PREVISAO.R — Tendência, sazonalidade (só com histórico suficiente) e
 #                 previsão com validação retroativa (backtest)
-# ============================================================================
+
 
 cat("\n🔮 Tendência e previsão...\n")
 
@@ -14,9 +13,9 @@ mes_fut_num  <- month(meses_fut)
 
 df_mensal$MA3 <- zoo::rollmean(df_mensal$Receita, k = min(3, n_m), fill = NA, align = "right")
 
-# ----------------------------------------------------------------------
+
 # 8.1 TENDÊNCIA LINEAR (R$ por MÊS)
-# ----------------------------------------------------------------------
+
 
 df_tend <- tibble(t = seq_len(n_m), Receita = y)
 lm_receita <- lm(Receita ~ t, data = df_tend)
@@ -29,9 +28,9 @@ if (!is.na(tendencia_p)) cat(sprintf("; p = %.3f", tendencia_p))
 cat(")\n")
 if (!is.na(tendencia_p) && tendencia_p > 0.10) cat("  ⚠️ tendência NÃO é estatisticamente significativa com este histórico.\n")
 
-# ----------------------------------------------------------------------
+
 # 8.2 SAZONALIDADE — só calculada com histórico suficiente
-# ----------------------------------------------------------------------
+
 
 df_sazonalidade <- NULL
 if (n_m >= PAR$min_saz) {
@@ -48,9 +47,8 @@ if (n_m >= PAR$min_saz) {
   cat(sprintf("Sazonalidade NÃO calculada: histórico de %d meses (< %d). Com poucos meses, qualquer 'índice' mistura sazonalidade com ruído.\n", n_m, PAR$min_saz))
 }
 
-# ----------------------------------------------------------------------
+
 # 8.3 MÉTODOS DE PREVISÃO
-# ----------------------------------------------------------------------
 
 ses_nivel <- function(y) {
   if (length(y) < 3) return(tail(y, 1))
@@ -94,9 +92,9 @@ metodos <- list(
 if (n_m >= 4)  metodos[["Tendência linear"]] <- prev_tendencia
 if (n_m >= 24) metodos[["Tendência + sazonalidade"]] <- prev_sazonal
 
-# ----------------------------------------------------------------------
+
 # 8.4 BACKTEST (rolling origin, 1 passo à frente) e escolha do método
-# ----------------------------------------------------------------------
+
 
 df_backtest <- NULL
 metodo_escolhido <- "Média móvel"
@@ -133,9 +131,9 @@ if (n_m >= 4) {
   cat("\nHistórico curto (< 4 meses fechados): sem backtest; usando média móvel e desvio padrão histórico.\n")
 }
 
-# ----------------------------------------------------------------------
+
 # 8.5 PREVISÃO FINAL com intervalo de ~80% (cresce com sqrt(horizonte))
-# ----------------------------------------------------------------------
+
 
 pred <- metodos[[metodo_escolhido]](y, mes_y, mes_fut_num)
 z80  <- qnorm(0.90)
