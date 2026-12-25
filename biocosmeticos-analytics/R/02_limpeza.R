@@ -1,6 +1,4 @@
-# ============================================================================
 # 02_LIMPEZA.R — Funções de limpeza de dados e formatação pt-BR
-# ============================================================================
 
 # Converte list-columns do googlesheets4 em vetor simples, preservando o
 # alinhamento das linhas (um NULL vira NA em vez de ser descartado, que é
@@ -58,9 +56,8 @@ dia_semana_ptbr <- function(datas) {
   dias[wday(datas, week_start = 1)]
 }
 
-# ============================================================================
+
 # EXTENSÕES DA V2
-# ============================================================================
 
 # Usa o nome de coluna do config.yml se preenchido; senão detecta por regex
 col_cfg <- function(valor, df, padroes) {
