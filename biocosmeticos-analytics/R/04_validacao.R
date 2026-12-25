@@ -8,7 +8,7 @@ add_alerta <- function(nivel, modulo, mensagem) {
   alertas <<- bind_rows(alertas, tibble(Nivel = nivel, Modulo = modulo, Mensagem = mensagem))
 }
 
-# --- Vendas ---------------------------------------------------------------
+# --- Vendas ---
 if (n_descartadas > 0) {
   add_alerta("aviso", "vendas", sprintf("%d de %d vendas descartadas por data ou valor inválido.", n_descartadas, n_vendas_brutas))
 }
@@ -35,7 +35,7 @@ if (length(meses_vazios) > 0) {
                                        paste(paste0(mes_nome_ptbr(meses_vazios), "/", year(meses_vazios)), collapse = ", ")))
 }
 
-# --- Cadastro de produtos -------------------------------------------------
+# --- Cadastro de produtos ---
 p <- df_produtos_analise
 if (any(duplicated(p$Produto)))                add_alerta("erro", "produtos", "Há produtos duplicados no cadastro.")
 if (any(is.na(p$Preco_Venda) | p$Preco_Venda <= 0)) add_alerta("erro", "produtos", "Há produto sem preço de venda válido.")
@@ -48,7 +48,7 @@ if (nrow(divergentes) > 0) {
                                          nrow(divergentes), paste(divergentes$Produto, collapse = ", ")))
 }
 
-# --- Itens vendidos -------------------------------------------------------
+# --- Itens vendidos ---
 if (!is.null(df_Itens) && nrow(df_Itens) > 0) {
   fora <- setdiff(unique(df_Itens$Produto), produtos_canonicos)
   if (length(fora) > 0) add_alerta("aviso", "itens", paste0("Produtos dos itens que não existem no cadastro: ", paste(fora, collapse = ", ")))
