@@ -1,6 +1,6 @@
 # Biocosméticos Analytics (v2)
 
-Análise de vendas, estoque, margem, previsão, ponto de equilíbrio, capital de giro e fluxo de caixa a partir de planilhas do Google Sheets. Nenhum dado da empresa fica no código: tudo vem de `config/config.yml` e do `.json` de credenciais, ambos ignorados pelo Git. A explicação completa das alterações e dos cálculos está no documento técnico que acompanha este repositório.
+Análise de vendas, estoque, margem, previsão, ponto de equilíbrio, capital de giro e fluxo de caixa a partir de planilhas do Google Sheets. Tudo vem de `config/config.yml` e do `.json` de credenciais, ambos ignorados pelo Git. A explicação completa das alterações e dos cálculos está no documento técnico que acompanha este repositório.
 
 ## Estrutura
 
